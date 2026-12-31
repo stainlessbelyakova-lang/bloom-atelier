@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bloom Atelier — seasonal bouquets, hand-tied arrangements and a bespoke bouquet builder.">
+<title>Bloom Atelier — Flowers for the feeling</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css"><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#builder">Skip to bouquet builder</a>
+<div class="topline">Seasonal flowers, thoughtfully arranged <span>·</span> Build your own bouquet</div>
+<header class="wrap header">
+  <a class="brand" href="#home" aria-label="Bloom Atelier home"><span class="brand-mark" aria-hidden="true">✳</span><span>bloom <i>atelier.</i></span></a>
+  <nav aria-label="Main navigation"><a href="#collection">Collection</a><a href="#builder">Build a bouquet</a><a href="#delivery">Delivery</a></nav>
+  <button type="button" class="bag" id="openBag" aria-label="Open saved bouquets">Bag <span id="bagCount">0</span></button>
+</header>
+<main id="home">
+  <section class="hero wrap">
+    <div class="hero-copy"><p class="eyebrow">THE FLOWER STUDIO</p><h1>Flowers for<br>the <em>feeling.</em></h1><p class="hero-sub">A little beauty for the everyday, a little extra for the extraordinary. Hand-tied bouquets, made your way.</p>
+    <div class="hero-actions"><a class="primary" href="#collection">Shop the collection <span>→</span></a><a class="quiet" href="#builder">Create your own <span>↗</span></a></div>
+    </div>
+    <div class="hero-image"><img src="assets/hero.webp" alt="Soft pink and cream seasonal flowers hand-tied in ivory paper" width="1000" height="620"><span>THE ART OF GIVING FLOWERS</span></div>
+  </section>
+  <section class="ribbon wrap" aria-label="Bouquet options"><span>✿ &nbsp; Seasonal stems</span><span>✿ &nbsp; Hand-tied arrangements</span><span>✿ &nbsp; Personal gift notes</span></section>
+  <section id="collection" class="collection wrap">
+    <div class="section-head"><div><p class="eyebrow">THE COLLECTION</p><h2>Pick a little happiness.</h2></div><p>Start with one of our signature arrangements and make it your own.</p></div>
+    <div class="collection-grid" id="collectionGrid"></div>
+  </section>
+  <section id="builder" class="builder-section">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Build your own bouquet.</h2></div><p>Mix your favourite stems, choose the finishing touches and plan a delivery.</p></div>
+      <div class="builder-grid">
+        <div class="builder-form">
+          <div class="step"><div class="step-title"><span>01</span><h3>Choose your flowers</h3></div><p class="muted">Select between 5 and 30 stems. Prices are per stem.</p><div id="flowerRows"></div></div>
+          <div class="step"><div class="step-title"><span>02</span><h3>Make it a gift</h3></div><label for="wrapChoice">Wrapping style</label><select id="wrapChoice"><option value="paper">Classic kraft paper — included</option><option value="linen">Linen & ribbon — €4.00</option><option value="gift">Gift box — €8.00</option></select><label for="giftNote">Gift note <span class="muted">(optional)</span></label><textarea id="giftNote" maxlength="160" rows="2" placeholder="A few lovely words…"></textarea></div>
+          <div class="step" id="delivery"><div class="step-title"><span>03</span><h3>Plan delivery</h3></div><div class="field-grid"><div><label for="date">Delivery / collection date</label><input id="date" type="date" required></div><div><label for="deliveryMethod">Delivery option</label><select id="deliveryMethod"><option value="pickup">Studio collection — free</option><option value="central">City centre — €6.00</option><option value="outer">Outer zone — €10.00</option></select></div></div><p class="muted delivery-info">Example delivery zones for planning purposes. Availability is not connected to a live florist.</p></div>
+        </div>
+        <aside class="summary" aria-label="Bouquet summary">
+          <div class="preview"><img id="previewImg" src="assets/blush.webp" alt="Reference arrangement" width="650" height="420"><span>Style reference · your actual mix is listed below</span></div>
+          <div class="summary-body"><p class="eyebrow">YOUR ARRANGEMENT</p><h3 id="bouquetTitle">Your custom bouquet</h3><div class="summary-count"><span id="stemCount">0 stems</span><div class="swatches" id="swatches" aria-hidden="true"></div></div><div id="stemList" class="stem-list"></div><dl class="costs"><div><dt>Flowers</dt><dd id="flowersCost">€0.00</dd></div><div><dt>Wrapping</dt><dd id="wrapCost">€0.00</dd></div><div><dt>Delivery</dt><dd id="deliveryCost">€0.00</dd></div><div class="total"><dt>Estimated total</dt><dd id="totalCost">€0.00</dd></div></dl><button class="primary wide" id="addBag" type="button">Save bouquet to bag <span>→</span></button><button class="secondary wide" id="download" type="button">Download bouquet plan</button><p class="status" id="status" role="status" aria-live="polite"></p><p class="small">Preview shop: orders are stored on this device. No payment or delivery is submitted.</p></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✳</span><span>bloom <i>atelier.</i></span></a><p>Flowers for the feeling.</p><a href="#builder">Build a bouquet ↑</a></footer>
+<dialog id="bagDialog"><div class="dialog-head"><h2>Saved bouquets</h2><button class="close" id="closeBag" type="button" aria-label="Close saved bouquets">×</button></div><p class="muted">Your bouquet plans are saved on this browser.</p><div id="bagList"></div><button class="secondary wide" id="continueShopping">Continue creating</button></dialog>
+</body></html>
